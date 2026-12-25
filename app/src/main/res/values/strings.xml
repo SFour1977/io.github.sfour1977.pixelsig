@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixelSig</string>
+    <string name="xposed_desc">单双卡动态检测，只有双卡时堆叠才生效。PS：作者推荐关闭「WiFi 时隐藏上下行箭头」，该开关默认是开。</string>
+</resources>

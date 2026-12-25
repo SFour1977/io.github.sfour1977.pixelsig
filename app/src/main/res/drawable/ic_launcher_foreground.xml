@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 四根信号柱（从低到高） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,66 L45,62 A3,3 0 0 1 51,62 L51,66 A3,3 0 0 1 45,66 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55,66 L55,56 A3,3 0 0 1 61,56 L61,66 A3,3 0 0 1 55,66 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,66 L65,50 A3,3 0 0 1 71,50 L71,66 A3,3 0 0 1 65,66 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M75,66 L75,44 A3,3 0 0 1 81,44 L81,66 A3,3 0 0 1 75,66 Z" />
+</vector>
