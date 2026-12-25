@@ -81,18 +81,12 @@ def download(item):
     for url in item["urls"]:
         t0 = time.time()
         got = 0
-        tmp = None
+        tmp = os.path.join(TC, name + ".part")
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
-                # 有些地址本身不带扩展名（如 Adoptium 的 …?project=jdk），看跳转后的最终地址
-                final_url = (r.geturl() or url).split("?", 1)[0]
-                suffix = ".tar.gz" if final_url.endswith(".tar.gz") else ".zip"
-                dest = os.path.join(TC, name + suffix)
-                tmp = dest + ".part"
                 total = int(r.headers.get("Content-Length") or 0)
-                print("[get ] %s <- %s (%.1f MB)"
-                      % (os.path.basename(dest), url, total / 1048576), flush=True)
+                print("[get ] %s <- %s (%.1f MB)" % (name, url, total / 1048576), flush=True)
                 with open(tmp, "wb") as f:
                     while True:
                         chunk = r.read(1 << 20)
@@ -108,6 +102,16 @@ def download(item):
             if item["size"] is not None and size != item["size"]:
                 print("[warn] 大小不对: %d != %d" % (size, item["size"]), flush=True)
                 raise IOError("size mismatch")
+            # 按文件头判断真实格式：Adoptium API 有时不重定向到带后缀的地址，不能只看 URL
+            with open(tmp, "rb") as f:
+                magic = f.read(2)
+            if magic == b"PK":
+                suffix = ".zip"
+            elif magic == b"\x1f\x8b":
+                suffix = ".tar.gz"
+            else:
+                raise IOError("unknown archive format")
+            dest = os.path.join(TC, name + suffix)
             os.replace(tmp, dest)
             print("[ok  ] %s %.1f MB in %.0fs"
                   % (os.path.basename(dest), size / 1048576, time.time() - t0), flush=True)
